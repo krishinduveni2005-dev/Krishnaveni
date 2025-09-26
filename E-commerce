@@ -1,0 +1,17 @@
+cart = {}
+
+def add_item(name, price, qty=1):
+    cart[name] = cart.get(name, [price, 0])
+    cart[name][1] += qty
+
+def view_cart():
+    total = sum(p*q for p, q in cart.values())
+    for n, (p, q) in cart.items():
+        print(f"{n}: {q} x ₹{p} = ₹{p*q}")
+    print("Total =", total)
+
+# --- Demo ---
+add_item("Laptop", 50000)
+add_item("Mouse", 500, 2)
+view_cart()
+
